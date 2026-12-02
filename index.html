@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description" content="The personal website of Fashahah Hanina, sharing education, family, friends, hobbies and memories." />
+  <meta name="keywords" content="personal website, Fashahah Hanina, UiTM, education, family, friends, gallery" />
+  <meta name="author" content="Fashahah Hanina Binti Azmi" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fashahah Hanina | My Personal Website</title>
+  <link rel="stylesheet" type="text/css" href="style.css" />
+  <script type="text/javascript">
+  //<![CDATA[
+  function showWelcome() {
+    alert("Assalamualaikum and welcome to my personal website. Thank you for visiting!");
+  }
+  function changeSlide(id, direction) {
+    var box = document.getElementById(id);
+    var slides = box.getElementsByClassName("mySlides");
+    var current = parseInt(box.getAttribute("data-current"), 10);
+    slides[current].style.display = "none";
+    current = (current + direction + slides.length) % slides.length;
+    slides[current].style.display = "block";
+    box.setAttribute("data-current", current);
+    box.getElementsByClassName("slide-count")[0].innerHTML = (current + 1) + " / " + slides.length;
+    box.getElementsByClassName("slide-caption")[0].innerHTML = slides[current].getAttribute("data-caption");
+  }
+  function startSlideshows() {
+    var boxes = document.getElementsByClassName("slideshow");
+    var i, j, slides;
+    for (i = 0; i < boxes.length; i++) {
+      slides = boxes[i].getElementsByClassName("mySlides");
+      for (j = 0; j < slides.length; j++) {
+        slides[j].style.display = (j === 0) ? "block" : "none";
+      }
+      boxes[i].setAttribute("data-current", "0");
+      boxes[i].getElementsByClassName("slide-count")[0].innerHTML = "1 / " + slides.length;
+      boxes[i].getElementsByClassName("slide-caption")[0].innerHTML = slides[0].getAttribute("data-caption");
+    }
+  }
+  window.onload = startSlideshows;
+  //]]>
+  </script>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="brand">My Personal Website</div>
+      <h1>Welcome to<br />My Little World</h1>
+      <p class="lead">A personal space to share my journey, the people I love, my education and the memories I keep close.</p>
+      <button type="button" class="button" onclick="showWelcome();">Welcome!!</button>
+  </div>
+</header>
+<nav>
+  <div class="nav-inner">
+    <a href="#home">Home</a><a href="#about">About Me</a><a href="#education">Education</a>
+    <a href="#family">My Family</a><a href="#friends">My Friends</a><a href="#hobbies">Hobbies</a><a href="#gallery">Gallery</a>
+  </div>
+</nav>
+<main>
+  <div class="intro-strip">
+    <div class="info-tile"><strong>About Me</strong><span>My story and personality</span></div>
+    <div class="info-tile"><strong>My Journey</strong><span>Education and experiences</span></div>
+    <div class="info-tile"><strong>My Memories</strong><span>Family, friends and interests</span></div>
+  </div>
+
+  <section id="home">
+    <div class="section-kicker">Welcome • Selamat Datang</div>
+    <h2>Home</h2>
+    <p class="lead">Hello! Welcome to my personal website.</p>
+    <p>This website is created to introduce myself and share some special parts of my life. You can explore my background, education, family, friends, hobbies and favourite memories through the menu above.</p>
+    <p>I hope you enjoy visiting my little space. Thank you for being here!</p>
+  </section>
+
+  <section id="about">
+    <div class="section-kicker">A little introduction</div><h2>About Me</h2>
+    <p class="lead">Hi! My name is <strong>Fashahah Hanina Binti Azmi</strong>.</p>
+    <p>I am a student who enjoys learning new things and gaining new experiences. I would describe myself as a friendly, responsible and hardworking person. I believe that every experience can teach me something valuable.</p>
+    <h3>My Photo Collection</h3>
+    <div class="slideshow" id="about-slideshow">
+      <div class="slide-frame">
+        <img class="mySlides" src="image/me.jpg" alt="About me photo 1"  data-caption="" />
+        <img class="mySlides" src="image/mee.jpg" alt="About me photo 2"  data-caption="" />
+        <img class="mySlides" src="image/meee.jpg" alt="About me photo 3"  data-caption="" />
+        <img class="mySlides" src="image/meeee.jpg" alt="About me photo 4"  data-caption=" />
+        <img class="mySlides" src="image/meeeee.jpg" alt="About me photo 5"  data-caption="" />
+      </div>
+      <div class="slide-caption">A little moment about me — Photo 1</div>
+    <div class="slide-controls"><button type="button" onclick="changeSlide('family-slideshow', -1);">Previous</button><span class="slide-count">1 / 5</span><button type="button" onclick="changeSlide('family-slideshow', 1);">Next</button></div>
+    </div>
+    <h3>Personal Information</h3>
+    <table class="profile-table">
+      <tr><th>Information</th><th>Details</th></tr>
+      <tr><td>Name</td><td>Fashahah Hanina Binti Azmi</td></tr>
+      <tr><td>Nickname</td><td>Fasha or Nina</td></tr>
+      <tr><td>Age</td><td>20</td></tr>
+      <tr><td>Hometown</td><td>Tasek Gelugor, Penang</td></tr>
+      <tr><td>Course</td><td>Library Informatics</td></tr>
+    </table>
+<p><a class="button" href="#home">Back to Top</a></p>
+  </section>
+
+  <section id="education">
+    <div class="section-kicker">My learning journey</div><h2>Education</h2>
+    <p class="lead">Every stage of education has given me knowledge, experience and memories that have helped shape who I am today.</p>
+    <div class="education-grid">
+      <div class="edu-card"><img src="image/sk.jfif" alt="Primary school photo" /><div><h3>Primary School</h3><p>SK Tasek Gelugor</p></p></div></div>
+      <div class="edu-card"><img src="image/smk.jpg" alt="Secondary school photo" /><div><h3>Secondary School</h3><p>SMK Bakti</p></div></div>
+      <div class="edu-card"><img src="image/uni.jfif" alt="University photo" /><div><h3>University</h3><p>Universiti Teknologi MARA (UiTM) Cawangan Kedah</p></p></div></div>
+    </div>
+<p><a class="button" href="#home">Back to Top</a></p>
+  </section>
+
+  <section id="family">
+    <div class="section-kicker">My favourite people</div><h2>My Family</h2>
+    <p class="lead">My family is an important part of my life. They give me love, support and encouragement in everything I do.</p>
+    <p>I enjoy spending time with my family, sharing stories and creating happy memories together. I am grateful for their care and guidance.</p>
+    <h3>Family Moments</h3>
+    <div class="slideshow" id="family-slideshow">
+      <div class="slide-frame">
+        <img class="mySlides" src="image/family.jpg" alt="Family photo 1" data-caption="My Mom and Dad" />
+        <img class="mySlides" src="image/iman.jpg" alt="Family photo 2" data-caption="My Little Brother" />
+        <img class="mySlides" src="image/syafi.jpg" alt="Family photo 3" data-caption="My Little Brother" />
+        <img class="mySlides" src="image/syifa.jpg" alt="Family photo 4" data-caption="My Little Sister" />
+        <img class="mySlides" src="image/ffa.jpg" alt="Family photo 5" data-caption="A special family memory" />
+      </div>
+      <div class="slide-caption">A special family memory — Photo 1</div>
+      <div class="slide-controls"><button type="button" onclick="changeSlide('family-slideshow', -1);">Previous</button><span class="slide-count">1 / 5</span><button type="button" onclick="changeSlide('family-slideshow', 1);">Next</button></div>
+ <p><a class="button" href="#home">Back to Top</a></p>
+    </div>
+  </section>
+
+  <section id="friends">
+    <div class="section-kicker">Good times together</div><h2>My Friends</h2>
+    <p class="lead">Friends make life more enjoyable. They are people who share experiences, support one another and create unforgettable memories together.</p>
+    <p>I appreciate my friends because they make my school and university life more meaningful. I hope our friendship will always remain strong.</p>
+    <h3>Friendship Memories</h3>
+    <div class="slideshow" id="friends-slideshow">
+      <div class="slide-frame">
+        <img class="mySlides" src="image/friend.jpg" alt="Friends photo 1" data-caption="A happy moment with friends" />
+        <img class="mySlides" src="image/f.jpg" alt="Friends photo 2" data-caption="A happy moment with friends" />
+        <img class="mySlides" src="image/ff.jpg" alt="Friends photo 3" data-caption="A happy moment with friends" />
+        <img class="mySlides" src="image/fff.jpg" alt="Friends photo 4" data-caption="A happy moment with friends" />
+        <img class="mySlides" src="image/ffff.jpg" alt="Friends photo 5" data-caption="A happy moment with friends" />
+      </div>
+      <div class="slide-caption">A happy moment with friends — Photo 1</div>
+      <div class="slide-controls"><button type="button" onclick="changeSlide('friends-slideshow', -1);">Previous</button><span class="slide-count">1 / 5</span><button type="button" onclick="changeSlide('friends-slideshow', 1);">Next</button></div>
+    </div>
+    <div class="video-card"><h3>Friends Video</h3><p class="note">Random video went i in pradiploma.</p>
+      <video controls="controls"><source src="video/random.mp4" type="video/mp4" />Your browser does not support video.</video>
+    </div>
+<p><a class="button" href="#home">Back to Top</a></p>
+  </section>
+
+  <section id="hobbies">
+    <div class="section-kicker">Things I enjoy</div><h2>My Hobbies &amp; Interests</h2>
+    <p class="lead">Listening to music and drawing is one of the things I enjoy during my free time. Music and drawing helps me relax and makes ordinary moments more enjoyable.</p>
+    <div class="education-grid">
+      <div class="edu-card"><img src="image/draw.jpg" alt="My music hobby" /><div><h3>Drawing</h3><p>I like draw something to depending on my mood.</p></div></div>
+    </div>
+    <div class="audio-card">
+      <h3>My Favourite Songs</h3>
+      <h2>UNETHICAL by Faouzia</h2>
+<audio controls>
+<source src="music/UNETHICAL - Faouzia.mp3" type="audio/mpeg">
+</audio>
+
+<h2>Thats Hilarious by Charlie Puth</h2>
+<audio controls>
+<source src="music/Charlie Puth Thats Hilarious.mp3" type="audio/mpeg">
+</audio>
+
+<h2>Scars by Keena Ta</h2>
+<audio controls>
+<source src="music/Keena Ta Scars.mp3" type="audio/mpeg">
+</audio>
+
+<h2>Obsessed with Youth by Xdinary Heroes </h2>
+<audio controls>
+<source src="music/Xdinary Heroes  Obsessed with Youth.m4a" type="audio/mpeg">
+</audio>
+<p><a class="button" href="#home">Back to Top</a></p>
+  </section>
+
+  <section id="gallery">
+    <div class="section-kicker">Captured moments</div><h2>My Gallery</h2>
+    <p>Here are some random moments and little memories.</p>
+    <div class="gallery-grid">
+      <div class="gallery-card"><img src="image/rrrrrrrrr.jpg" alt="Gallery memory 4" /><p><strong>Aunt's Wedding Day 💍</strong><br />Celebrating a beautiful day filled with love, happiness and family memories.</p></div>
+      <div class="gallery-card"><img src="image/rr.jpg" alt="Gallery memory 5" /><p><strong>My cutiee</strong><br />This picture brings back sweet memories of my little cousin during childhood.</p></div>
+      <div class="gallery-card"><img src="image/r.jpg" alt="Gallery memory 6" /><p><strong>Childhood Memories with My Uncle</strong><br />It brings back sweet childhood memories that I will always treasure❤️.</p></div>
+      <div class="gallery-card"><img src="image/cousin.jpg" alt="Gallery memory 7" /><p><strong>My Lovely Cousin</strong><br />We share many happy moments, laugh together and create beautiful memories💗.</p></div>
+      <div class="gallery-card"><img src="image/sunset.jpg" alt="Gallery memory 8" /><p><strong>Sunset</strong><br />More moments to remember.</p></div>
+    </div>
+    <p><a class="button" href="#home">Back to Top</a></p>
+  </section>
+</main>
+<footer>
+  <p><strong>Fashahah Hanina Binti Azmi</strong></p>
+  <p>My Personal Website • IML254</p>
+  <p>Copyright &copy; 2026. All Rights Reserved.</p>
+  <p><a href="#home">Back to Home</a></p>
+</footer>
+</body>
+</html>
